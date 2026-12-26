@@ -12,8 +12,8 @@
       <span class="sep">·</span><span>{{ p.categories | last | downcase }}</span>
     {%- endif -%}
     {%- if include.readtime -%}
-      {%- assign words = p.content | strip_html | number_of_words -%}
-      {%- assign mins = words | divided_by: 180 | plus: 1 -%}
+      {%- assign words = p.content | strip_html | number_of_words: 'auto' -%}
+      {%- assign mins = words | divided_by: 180 | at_least: 1 -%}
       <span class="sep">·</span><span>{{ mins }} min</span>
     {%- endif -%}
   </span>
