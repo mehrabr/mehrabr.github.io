@@ -6,6 +6,8 @@ categories: [Projects, Data Engineering]
 tags: [go, duckdb, quack, etl, waddler]
 ---
 
+*This relay didn't work. I replaced it with `waddler hub`, which runs on DuckDB's own Quack protocol, and wrote about it in [they quack now? they quack now](/writing/2026/06/14/they-quack-now/).*
+
 Adding a `quack` output type to waddler is the obvious move. The MotherDuck loader already does `ATTACH 'md:database' AS remote` and writes to it; Quack is the same pattern with a different URL scheme. I could have shipped it in an afternoon.
 
 DuckDB's Quack protocol lets instances talk over HTTP: `CALL quack_serve(port := 9494)` starts a server, `ATTACH 'quack:myserver:9494' AS remote` connects to it. Authentication is a token set at startup; the protocol is a single round trip per query. Waddler already targets small orgs that can't afford enterprise data tooling. MotherDuck is the right answer when those orgs want cloud storage. Quack opens a different case: orgs with a VPS, a local server, or a machine in the back room — shared data without a cloud account.
@@ -14,7 +16,7 @@ DuckDB's Quack protocol lets instances talk over HTTP: `CALL quack_serve(port :=
 
 I.
 
-The use case: a regional organization with several branch offices, each running waddler on whatever laptop is available, pushing their weekly data to a hub where a coordinator can query everything together.
+The case I have in mind is a regional organization with several branch offices, each running waddler on whatever laptop is available, pushing their weekly data to a hub where a coordinator can query everything together.
 
 `waddler relay` is the new subcommand. It runs waddler in hub mode: a local Quack server backed by a persistent DuckDB file.
 
@@ -53,7 +55,7 @@ The config validator rejects a literal token in the YAML. `token: abc123def` get
 
 SSL is documented as a minimal nginx config in the README. Quack says not to expose it directly to the internet without TLS termination; certbot handles the certificate in a few lines.
 
-The allowlist is pipeline-name based, which means a trusted client can write any transform for that pipeline. Server-side transform validation would close this, at the cost of making the relay noticeably more complex. The whole point of waddler is that it stays small enough to understand.
+The allowlist is pipeline-name based, which means a trusted client can write any transform for that pipeline. Server-side transform validation would close this, at the cost of making the relay noticeably more complex. Waddler is meant to stay small enough to understand.
 
 ---
 
@@ -63,4 +65,4 @@ Waddler is at [github.com/mehrabr/waddler](https://github.com/mehrabr/waddler). 
 CGO_ENABLED=1 go install github.com/mehrabr/waddler/cmd/waddler@latest
 ```
 
-No cloud account, no managed service. A $5/month VPS, a token, and a couple of config files.
+The hub runs on a $5/month VPS, with a token and a couple of config files.

@@ -8,7 +8,7 @@ tags: [go, duckdb, quack, networking, waddler]
 
 The relay I wrote up two weeks ago didn't work.
 
-I ended that post announcing `waddler relay`: a hub mode, a local server, remote instances pushing their pipeline results into one shared DuckDB. I had the subcommand, a server process, and a client that posted to it. The two of them never actually talked. They held a port open and disagreed about everything that crossed it.
+I ended that post announcing `waddler relay`: a hub mode, a local server, remote instances pushing their pipeline results into one shared DuckDB. I had the subcommand, a server process, and a client that posted to it. The two of them never talked. They held a port open and disagreed about everything that crossed it.
 
 ---
 
@@ -66,7 +66,7 @@ go get github.com/marcboeker/go-duckdb/v2@latest
 go mod tidy
 ```
 
-That reads like one line and was not. v2 is a different module path, which makes the bump a full swap: every import of the old path has to move, cgo has to find and statically link the newer DuckDB, and `go.sum` only regenerates somewhere a C compiler and the network are both present. The first time I thought I'd done it, the build still linked the old engine off one stale `v1` import I'd missed, and `version()` came back on the wrong side of 1.5.3. I lost more time chasing that than on the entire refactor above it.
+v2 is a different module path, which makes the bump a full swap: every import of the old path has to move, cgo has to find and statically link the newer DuckDB, and `go.sum` only regenerates somewhere a C compiler and the network are both present. The first time I thought I'd done it, the build still linked the old engine off one stale `v1` import I'd missed, and `version()` came back on the wrong side of 1.5.3. I lost more time chasing that than on the entire refactor above it.
 
 The hub checks the engine before it tries anything:
 
@@ -81,7 +81,5 @@ A too-old build now fails on startup with the exact `go get` line that fixes it,
 ---
 
 V.
-
-The experiment failed, and that was fine. I'd built the relay to feel the problem myself, and by the time it stopped working it had already shown me what Quack has to carry. Finishing with DuckDB's own protocol was the obvious way to close the loose end, so that's what I shipped.
 
 The version was the part I hadn't budgeted for. I knew Quack had just landed. The DuckDB welded into my driver, though, predated the release that carried it, so the feature sat in the project the whole time, one pinned version out of reach. A dependency is the upstream frozen on a date, and mine was running last season's DuckDB.

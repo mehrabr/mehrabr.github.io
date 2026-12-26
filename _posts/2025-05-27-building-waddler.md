@@ -8,7 +8,7 @@ tags: [go, duckdb, etl, motherduck, waddler]
 
 Most of what I was doing in the transformer was things I'd just write as SQL.
 
-I was on a client project in Texas and had a scratch-pad pipeline going on the side: read some CSVs, transforms in pandas, write out Parquet. Then I looked at the transformer. Filter out negatives, uppercase a column, group and sum, sort descending — a handful of pandas methods I looked up every time. In SQL it's one SELECT statement, and I already know SQL. The question I couldn't stop thinking about: why am I translating this into pandas at all?
+I was on a client project in Texas and had a scratch-pad pipeline going on the side: read some CSVs, transforms in pandas, write out Parquet. Then I looked at the transformer. Filter out negatives, uppercase a column, group and sum, sort descending — a handful of pandas methods I looked up every time. In SQL it's one SELECT statement, and I already know SQL. I couldn't stop wondering why I was translating this into pandas at all.
 
 The result is [waddler](https://github.com/mehrabr/waddler), a Go binary that runs ETL pipelines from a YAML file using DuckDB as the query engine.
 
@@ -78,7 +78,7 @@ Inline SQL keeps everything in one file. The target user can write a SELECT stat
 
 IV.
 
-The failure mode I was worried about wasn't bad SQL — DuckDB catches that with a clear error. It was silent bad data. A join that returns zero rows because someone renamed a column upstream. Totals that went negative because a refund was entered with the wrong sign. An output file that's technically valid Parquet but contains garbage.
+DuckDB catches bad SQL with a clear error. I was worried about silent bad data: a join that returns zero rows because someone renamed a column upstream, totals that went negative because a refund was entered with the wrong sign, an output file that's technically valid Parquet but contains garbage.
 
 The `validate` block:
 
@@ -88,7 +88,7 @@ validate:
     sql: SELECT COUNT(*) FROM ({transform}) WHERE total_donated < 0
     expect: 0
 
-  - name: at least one major donor
+  - name: at least one row
     sql: SELECT COUNT(*) FROM ({transform})
     expect_min: 1
 ```
@@ -99,7 +99,7 @@ validate:
 
 V.
 
-The pattern in small-org data infrastructure: a spreadsheet updated every Monday, one technical person on the team, no idea what a cloud scheduler costs. The `schedule` field and `serve` subcommand:
+Small orgs run on a spreadsheet updated every Monday, with one technical person on the team and no idea what a cloud scheduler costs. For them there's a `schedule` field and a `serve` subcommand:
 
 ```yaml
 schedule: "0 6 * * *"
@@ -119,4 +119,4 @@ Waddler is [on GitHub](https://github.com/mehrabr/waddler) under MIT. Source typ
 CGO_ENABLED=1 go install github.com/mehrabr/waddler/cmd/waddler@latest
 ```
 
-Most analytical workloads that live on a Spark cluster would run just fine on a single machine. The pipeline is SQL. The YAML is just the envelope.
+Most analytical workloads that live on a Spark cluster would run just fine on a single machine.

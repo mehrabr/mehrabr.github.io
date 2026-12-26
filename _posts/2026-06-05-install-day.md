@@ -8,7 +8,7 @@ tags: [teaching, bootcamp, training, curriculum, environment, linux]
 
 Revature issued no machines. Thirty students, first day, bring whatever you have.
 
-The first morning was Java. Not teaching it. Installing it.
+We spent the first morning installing Java.
 
 Every bootcamp has a version of this day.
 
@@ -16,23 +16,21 @@ Every bootcamp has a version of this day.
 
 I.
 
-Three Windows 10s, two Windows 11s, one Windows 7, four Macs, a Chromebook someone was hoping to make work, and one student running Arch Linux who was visibly bored. Oracle Express took forty-five minutes per machine. By lunch we had maybe twenty working setups and ten students who'd spent the morning watching their neighbors.
+The machines included three Windows 10s, two Windows 11s, one Windows 7, four Macs, a Chromebook someone was hoping to make work, and one student running Arch Linux who was visibly bored. Oracle Express took forty-five minutes per machine. By lunch we had maybe twenty working setups and ten students who'd spent the morning watching their neighbors.
 
 I spent the next few years trying to make this problem go away.
 
 USB images for VirtualBox: students boot into a clean environment and go home to Windows every night. Docker containers: nothing to install, nothing to understand — when something breaks, nobody knows where to look. Cloud VMs with SSH through Chromebooks: twelve weeks working in a house they don't own. Chocolatey and Homebrew: at least the invisibility was faster.
 
-Every solution was a different way to make the environment invisible. Every one was trying to answer the same question: how do I get past this and start the real learning?
+Every one of these made the environment invisible, because I kept asking how to get past it and start the real learning.
 
-The Docker cohort made it clear. Students had a running environment on day one. By week three they couldn't explain where their compiled class files went or why the JVM was on their PATH. The ones who'd fought through install day knew. They'd broken those things and fixed them.
-
-That question was wrong.
+The Docker cohort showed me that was the wrong question. Students had a running environment on day one. By week three they couldn't explain where their compiled class files went or why the JVM was on their PATH. The ones who'd fought through install day knew. They'd broken those things and fixed them.
 
 ---
 
 II.
 
-I folded environment setup into a Linux/bash/CLI week. Not solve it. Teach it.
+I stopped trying to solve environment setup and started teaching it, in a Linux/bash/CLI week.
 
 Students built their environments from scratch on a bare Linux install, or WSL if they were on Windows. Each tool installed individually: the JDK, git, a package manager, a database. Setup scripts so they could reproduce the state.
 
@@ -70,7 +68,7 @@ IV.
 
 The same idea runs through most of what I build for class.
 
-There's a Java HTTP server in my teaching repo that implements about fifteen percent of the Servlet spec. No session management, no filters, no security. Just a dispatch loop: parse the path, call the handler, write the response. Enough that a student understands what `@WebServlet` is doing — that it's a pattern, a path mapped to a class, a request object wrapping raw bytes. Once they've written the dispatch loop by hand, Spring MVC annotations aren't magic. They're shorthand for something they've already done.
+There's a Java HTTP server in my teaching repo that implements about fifteen percent of the Servlet spec. It skips session management, filters, and security, and keeps the dispatch loop: parse the path, call the handler, write the response. Enough that a student understands what `@WebServlet` is doing — that it's a pattern, a path mapped to a class, a request object wrapping raw bytes. Once they've written the dispatch loop by hand, Spring MVC annotations are shorthand for something they've already done.
 
 ---
 
