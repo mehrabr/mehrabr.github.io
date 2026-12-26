@@ -12,7 +12,7 @@ I made the mistakes on purpose. Someone would tell me what to type and I'd type 
 
 A beginner spends everything they have on the syntax. There is nothing left over to plan the next line, let alone hold the shape of the whole program.
 
-There's a clean way to say what I was. I took instructions in plain language and returned working code. There was no design opinion I was allowed to act on. Quick, and unbothered by being wrong, which is most of what autocomplete is. I'd been my students' LLM, a person-shaped version of the thing everyone now types into.
+On paper, I took instructions in plain language and returned working code. There was no design opinion I was allowed to act on. Quick, and unbothered by being wrong, which is most of what autocomplete is. I'd been my students' LLM, a person-shaped version of the thing everyone now types into.
 
 ---
 
@@ -22,7 +22,7 @@ The spec leaves out the part that taught them anything. With the syntax on my ke
 
 The tool clears the same attention, and then it does the thing I spent years refusing to do. Ask it for the answer and it comes back finished, the wrong guesses edited out, the way every too-perfect tutorial does. It teaches the same lie: that the work looks like its output, and that your own mess is a verdict on you. Ask it to work in the open and it will hit the red screen and recover in front of you, which looks like the real thing. But my students couldn't get a line out of me without reasoning their way to it first. The tool asks for nothing, and on a deadline you will let it do the thinking too.
 
-So the question my room settled by accident is open again, for everyone at once. The attention is freed. Does it go to judgment, or does it just go?
+So the question my room settled by accident is open again, for everyone at once: does the freed attention go to judgment, or does it just go?
 
 ---
 

@@ -18,7 +18,7 @@ The cleanest version I'd run was on a Spark cluster. It was processing a pipelin
 
 The cluster was there to handle scale, and by the throughput numbers it handled it well. Nobody had checked whether we had the scale. We didn't. The strange part of removing infrastructure that isn't carrying load is that nothing breaks. The system keeps running, and the only thing gone is the work you'd been doing to keep the cluster fed.
 
-You maintain one of these. Something built for a load you don't carry, that you keep anyway, because pulling it out would mean explaining why it was ever there.
+Plenty of shops maintain one of these, built for a load they don't carry and kept anyway, because pulling it out would mean explaining why it was ever there.
 
 ---
 
@@ -36,18 +36,18 @@ When someone got stuck I'd run the session as a mob with the roles reversed. The
 
 III.
 
-That metric was the cohort itself. Not whether it was taught well, but whether a trained cohort was the thing the client needed. I never reached that question. I was inside the classroom, improving how it ran, and from inside a classroom you don't get to ask whether it should exist at all.
+What nobody had checked was whether the client needed a trained cohort at all. I never reached that question. I was inside the classroom, improving how it ran, and from inside a classroom you don't get to ask whether it should exist at all.
 
 The clients asked it. Once the junior work could be done with a tool they needed fewer juniors, and a cohort is how you train them. The question I'd been applying to the classroom by hand, one piece at a time, was being asked of the whole classroom at once, from outside, by people holding a tool built to ask it faster than I ever could.
 
-It is the same question at two scales. I ran it from the inside, carefully, one cluster at a time. The clients ran it on the entire system in a quarter. I was standing on the layer it reached.
+The clients ran it on the entire system in a quarter, and I was standing on the layer it reached.
 
 ---
 
 IV.
 
-I took the keyboard from those students on purpose, and what came up wasn't less of them. It was more. The fear at the keyboard had been sitting on people who could already think.
+I took the keyboard from those students on purpose, and what came up was more of them. The fear at the keyboard had been sitting on people who could already think.
 
-The cold reading is that I was a removable cost. It's true. It's also not the thing I watched happen in that room more than once: when the infrastructure comes off a person, what's underneath is more than it was letting show.
+The cold reading is that I was a removable cost, and it's true.
 
-I don't know yet which one this year will be. But I've run the small version too many times to believe removal is only subtraction. The cluster came off the laptop and the work ran faster. When I stopped typing for the students, the thinking in the room got louder. I'm standing on a layer that's about to come off, and I'm betting, the way I bet on those students, that there's more underneath than the job was letting show.
+I don't know yet whether that's all this year will be. But I've run the small version too many times to believe removal is only subtraction. The cluster came off the laptop and the work ran faster. When I stopped typing for the students, the thinking in the room got louder. I'm standing on a layer that's about to come off, and I'm betting, the way I bet on those students, that there's more underneath than the job was letting show.

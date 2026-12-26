@@ -91,4 +91,4 @@ Call it: `_get http://example.com/`. The real curl handles TLS, redirects, a hun
 
 The typical HTTP curriculum skips this because the people who wrote it had internalized it completely. By Spring or Express, the "everything is a file" assumption was infrastructure nobody thought to mention.
 
-The students asking to `cd` into another computer had the right model. The file abstraction extends that far. Nobody thought to say so.
+The students asking to `cd` into another computer had the right model.

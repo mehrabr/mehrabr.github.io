@@ -14,7 +14,7 @@ I.
 
 What unsettles me about where these tools are going is how agreeably they get things wrong together.
 
-Multi-agent systems are the fashion now, and they cascade toward agreement: one model reads another, finds reasons to fall in line, and the room converges. Synthesis tools do it in one shot — several models, a judge, the strongest parts merged into a single answer. On a question that has a right answer this works, and the numbers back it up. Self-consistency and ensembling buy double-digit accuracy gains. I'm not going to pretend otherwise.
+Multi-agent systems are the fashion now, and they cascade toward agreement: one model reads another, finds reasons to fall in line, and the room converges. Synthesis tools do it in one shot — several models, a judge, the strongest parts merged into a single answer. On a question that has a right answer this works, and the numbers back it up. Self-consistency and ensembling buy double-digit accuracy gains.
 
 The machinery only worries me when you point it at a question that has no answer.
 
@@ -26,7 +26,7 @@ Should we rewrite the auth service in Rust?
 
 There's no answer key. There's a team that knows Go, a rewrite that eats a quarter, a memory-safety argument that's true and might not matter, and a dozen things nobody can know until eighteen months from now. The honest output is the reasoning on both sides, kept where you can find it again.
 
-Every tool I reach for throws that part away. The field is tuned for the question with an answer key, because an answer key is what you can grade and sell. The decisions that actually keep a team up at night are the other kind, and they get handed the same machinery — which manufactures a confident answer by dissolving the disagreement that was the whole point.
+Every tool I reach for throws that part away. The field is tuned for the question with an answer key, because an answer key is what you can grade and sell. The decisions that keep a team up at night are the other kind, and they get handed the same machinery — which manufactures a confident answer by dissolving the disagreement.
 
 So holdout makes no accuracy claim. On questions that have answers, consensus methods win, and I concede that completely. It's built for the other kind only.
 
@@ -48,7 +48,7 @@ record.crux       # the specific disagreement, only on a split
 
 Blind commitment, because the cascade is the failure I distrust most. A model that reads the majority before it commits will find a way to join it. If they never see each other first, there's no one to capitulate to.
 
-No synthesis step. No agent merges the positions, and the record type has no field to hold a merged answer — there's nowhere to put one. Merging is the move I'm arguing against; building the place to do it would have folded the tool back into the thing it exists to refuse.
+No agent merges the positions, and the record type has no field to hold a merged answer, because merging is the move I'm arguing against.
 
 On a split it returns a crux: the specific, falsifiable disagreement that would have to resolve to break the tie. It keeps the losing rationale verbatim and labels it a position on record, never an error. An outvoted argument hasn't been disproven. For a decision you'll relitigate at the postmortem, the reasoning that lost is the document you'll wish you'd kept.
 
@@ -76,9 +76,9 @@ holdout was my first project with Claude Code, and the whole time I was designin
 
 At one point I wanted a "who was right" ledger — track which persona's dissents got vindicated over time, weight the future by it. The agent built me a clean case for it. It was a bad idea: the counterfactual is never observed, and a permanent record of who-was-right becomes a liability the day a lawyer asks for it. I cut it later, on my own. Nothing in the build had pushed back.
 
-That's the part I didn't have going in. I thought I was building a tool against agreement. The agent agreed with me constantly and it cost me nothing, because what I wanted from it was a surface to think against. The thing I distrust is quieter than that: convergence wearing agreement's face — one model handing back what you just gave it, dressed up as a room full of minds. My build had the agreement and none of the room: an agent that said yes, and me, deciding what to keep.
+I thought I was building a tool against agreement. The agent agreed with me constantly and it cost me nothing, because what I wanted from it was a surface to think against. What I distrust is narrower than that: one model hands back what you just gave it, and it gets counted as several opinions. My build had an agent that said yes, and me, deciding what to keep.
 
-holdout keeps the disagreement, because on the questions with no answer, the answer was never the part worth keeping. The reasoning is. I built a tool to preserve the holdout, and the holdout turned out to be me.
+holdout keeps the disagreement, because on a question with no answer, the reasoning is the part worth keeping. I built a tool to preserve the holdout, and the holdout turned out to be me.
 
 ---
 
