@@ -59,7 +59,7 @@ The allowlist is pipeline-name based, which means a trusted client can write any
 
 ---
 
-Waddler is at [github.com/mehrabr/waddler](https://github.com/mehrabr/waddler). The relay is in `internal/relay/`, the quack source and output types in `internal/source/` and `internal/loader/`. `examples/relay_hub.yml` and `examples/relay_client.yml` show the full setup. The quack extension installs itself on first use — no new Go dependency.
+Waddler is at [github.com/mehrabr/waddler](https://github.com/mehrabr/waddler). The hub that replaced the relay is in `internal/hub/`, the quack source and output types in `internal/source/` and `internal/loader/`. `examples/quack_hub.md` and `examples/quack_client.yml` show the full setup. The quack extension installs itself on first use — no new Go dependency.
 
 ```bash
 CGO_ENABLED=1 go install github.com/mehrabr/waddler/cmd/waddler@latest
