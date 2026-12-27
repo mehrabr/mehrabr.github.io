@@ -6,6 +6,8 @@ categories: [Projects, Data Engineering]
 tags: [go, duckdb, quack, networking, waddler]
 ---
 
+*I removed the hub and the `quack` types from waddler in December 2026 because nobody used them. DuckDB runs on any laptop, so each branch can write a Parquet file to a shared folder, and [the README](https://github.com/mehrabr/waddler#several-branches-one-report) shows how. [The last version with the hub](https://github.com/mehrabr/waddler/tree/72b46f6) is still on GitHub.*
+
 The relay I wrote up two weeks ago didn't work.
 
 I ended that post announcing `waddler relay`: a hub mode, a local server, remote instances pushing their pipeline results into one shared DuckDB. I had the subcommand, a server process, and a client that posted to it. The two of them never talked. They held a port open and disagreed about everything that crossed it.

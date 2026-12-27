@@ -6,7 +6,7 @@ categories: [Projects, Data Engineering]
 tags: [go, duckdb, quack, etl, waddler]
 ---
 
-*This relay didn't work. I replaced it with `waddler hub`, which runs on DuckDB's own Quack protocol, and wrote about it in [they quack now? they quack now](/writing/2026/06/14/they-quack-now/).*
+*This relay didn't work. I replaced it with `waddler hub`, which ran on DuckDB's own Quack protocol, and wrote about it in [they quack now? they quack now](/writing/2026/06/14/they-quack-now/). I removed the hub in December 2026 because nobody used it. Each branch can write a Parquet file to a shared folder instead, and [the README](https://github.com/mehrabr/waddler#several-branches-one-report) shows how.*
 
 Adding a `quack` output type to waddler is the obvious move. The MotherDuck loader already does `ATTACH 'md:database' AS remote` and writes to it; Quack is the same pattern with a different URL scheme. I could have shipped it in an afternoon.
 
@@ -59,10 +59,8 @@ The allowlist is pipeline-name based, which means a trusted client can write any
 
 ---
 
-Waddler is at [github.com/mehrabr/waddler](https://github.com/mehrabr/waddler). The hub that replaced the relay is in `internal/hub/`, the quack source and output types in `internal/source/` and `internal/loader/`. `examples/quack_hub.md` and `examples/quack_client.yml` show the full setup. The quack extension installs itself on first use — no new Go dependency.
+Waddler is at [github.com/mehrabr/waddler](https://github.com/mehrabr/waddler). The hub that replaced the relay is no longer in it, but [the last version that had it](https://github.com/mehrabr/waddler/tree/72b46f6) is still there to read.
 
 ```bash
 CGO_ENABLED=1 go install github.com/mehrabr/waddler/cmd/waddler@latest
 ```
-
-The hub runs on a $5/month VPS, with a token and a couple of config files.
